@@ -1,18 +1,20 @@
--- Pull in the wezterm API
 local wezterm = require("wezterm")
 
--- This will hold the configuration.
 local config = wezterm.config_builder()
 
--- This is where you actually apply your config choices.
+function _G.deep_merge(dst, src)
+	for k, v in pairs(src) do
+		if type(v) == "table" and type(dst[k]) == "table" then
+			_G.deep_merge(dst[k], v)
+		else
+			dst[k] = v
+		end
+	end
+	return dst
+end
 
--- For example, changing the initial geometry for new windows:
-config.initial_cols = 120
-config.initial_rows = 28
+local common_cfg = require("lua.common")
 
--- or, changing the font size and color scheme.
-config.font_size = 14
-config.color_scheme = "Everforest Dark (Gogh)"
+deep_merge(config, common_cfg)
 
--- Finally, return the configuration to wezterm:
 return config
