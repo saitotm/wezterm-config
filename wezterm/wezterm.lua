@@ -14,7 +14,11 @@ function _G.deep_merge(dst, src)
 end
 
 local common_cfg = require("lua.common")
-
 deep_merge(config, common_cfg)
+
+local ok, private_cfg = pcall(require, "lua.private")
+if ok then
+	deep_merge(config, private_cfg)
+end
 
 return config
