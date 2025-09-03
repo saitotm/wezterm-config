@@ -1,6 +1,23 @@
 local wezterm = require("wezterm")
 local params = require("lua.common.params")
 
+local transparent = false
+
+wezterm.on("toggle-transparency", function(window, pane)
+	transparent = not transparent
+	if transparent then
+		window:set_config_overrides({
+			window_background_opacity = params.opacity_on.window_bg,
+			text_background_opacity = params.opacity_on.text_bg,
+		})
+	else
+		window:set_config_overrides({
+			window_background_opacity = params.opacity_off.window_bg,
+			text_background_opacity = params.opacity_off.text_bg,
+		})
+	end
+end)
+
 wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
 	local SOLID_RIGHT_ARROW = wezterm.nerdfonts.pl_left_hard_divider
 

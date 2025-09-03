@@ -9,4 +9,12 @@ return {
 		new_btn_on = "#a7c080",
 		new_btn_off = "#3a444a",
 	},
+	opacity_on = {
+		window_bg = 0.5,
+		text_bg = 0.5,
+	},
+	opacity_off = {
+		window_bg = 1.0,
+		text_bg = 1.0,
+	},
 }

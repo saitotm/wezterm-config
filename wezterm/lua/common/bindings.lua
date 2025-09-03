@@ -9,4 +9,11 @@ return {
 			action = wezterm.action.OpenLinkAtMouseCursor,
 		},
 	},
+	keys = {
+		{
+			key = "u",
+			mods = "ALT",
+			action = wezterm.action.EmitEvent("toggle-transparency"),
+		},
+	},
 }
