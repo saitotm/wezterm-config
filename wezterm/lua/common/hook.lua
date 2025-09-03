@@ -2,11 +2,17 @@ local wezterm = require("wezterm")
 local params = require("lua.common.params")
 
 local transparent = false
-
+local last_is_copy = {}
 local focus_tab = {
 	curr = nil, -- { ws = "dev", tab = 1 }
 	prev = nil,
 }
+
+local function in_copy(window)
+	local key_table = window:active_key_table()
+
+	return (key_table == "copy_mode") or (key_table == "search_mode")
+end
 
 local function update_focus_tab(window)
 	local ws = window:active_workspace()
@@ -30,11 +36,12 @@ local function update_right_status(window)
 		chip_bg = "#3a444a",
 		chip_fg = "#c7d0c0",
 		accent = "#a7c080",
+		copy = "#d9d341",
 	}
 
 	window:set_right_status(wezterm.format({
 		{ Background = { Color = p.chip_bg } },
-		{ Foreground = { Color = p.accent } },
+		{ Foreground = { Color = in_copy(window) and p.copy or p.accent } },
 		{ Text = " ● " },
 		{ Foreground = { Color = p.chip_fg } },
 		{ Text = ws .. " " },

@@ -34,13 +34,18 @@ return {
 			action = wezterm.action.ActivateTabRelative(1),
 		},
 		{
+			key = "[",
+			mods = "LEADER",
+			action = wezterm.action.ActivateCopyMode,
+		},
+		{
 			key = "c",
 			mods = "LEADER",
 			action = wezterm.action.SpawnCommandInNewTab({ cwd = "~", domain = "DefaultDomain" }),
 		},
 		{
-			mods = "LEADER",
 			key = "w",
+			mods = "LEADER",
 			action = wezterm.action_callback(function(win, pane)
 				local workspaces = {}
 				for i, name in ipairs(wezterm.mux.get_workspace_names()) do
