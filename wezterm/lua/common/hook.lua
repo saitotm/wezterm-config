@@ -2,7 +2,6 @@ local wezterm = require("wezterm")
 local params = require("lua.common.params")
 
 local transparent = false
-local last_is_copy = {}
 local focus_tab = {
 	curr = nil, -- { ws = "dev", tab = 1 }
 	prev = nil,
