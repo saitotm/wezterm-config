@@ -13,6 +13,14 @@ You can write settings that are not shared between individual environments, sepa
 1. Copy `init_template.lua` to `init.lua` to start using
 2. Add environment-specific settings as needed
 
+### Obsidian Integration
+
+For Obsidian-specific keybindings and hooks:
+
+1. Copy `bindings_template.lua` to `bindings.lua` for custom keybindings
+2. Copy `hook_template.lua` to `hook.lua` for custom hooks
+3. Configure your Obsidian vault path and other settings in these files
+
 ## Notes
 
 - This directory is not managed by Git (already registered in .gitignore)
