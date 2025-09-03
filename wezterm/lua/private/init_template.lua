@@ -1,7 +1,9 @@
+local utils = require("lua.common.utils")
+
 local config = {}
 
 local ui = require("lua.private.ui")
 
-deep_merge(config, ui)
+utils.deep_merge(config, ui)
 
 return config

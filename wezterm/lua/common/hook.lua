@@ -3,6 +3,62 @@ local params = require("lua.common.params")
 
 local transparent = false
 
+local focus_tab = {
+	curr = nil, -- { ws = "dev", tab = 1 }
+	prev = nil,
+}
+
+local function update_focus_tab(window)
+	local ws = window:active_workspace()
+	local tab = window:active_tab()
+	local tid = tab and tab:tab_id() or nil
+
+	if not focus_tab.curr then
+		focus_tab.curr = { ws = ws, tab = tid }
+		return
+	end
+
+	if focus_tab.curr.ws ~= ws or focus_tab.curr.tab ~= tid then
+		focus_tab.prev = focus_tab.curr
+		focus_tab.curr = { ws = ws, tab = tid }
+	end
+end
+
+local function update_right_status(window)
+	local ws = window:active_workspace()
+	local p = {
+		chip_bg = "#3a444a",
+		chip_fg = "#c7d0c0",
+		accent = "#a7c080",
+	}
+
+	window:set_right_status(wezterm.format({
+		{ Background = { Color = p.chip_bg } },
+		{ Foreground = { Color = p.accent } },
+		{ Text = " ● " },
+		{ Foreground = { Color = p.chip_fg } },
+		{ Text = ws .. " " },
+	}))
+end
+
+wezterm.on("update-status", function(window, pane)
+	update_focus_tab(window)
+	update_right_status(window)
+end)
+
+wezterm.on("smart-jump", function(window, pane)
+	if focus_tab.prev then
+		if focus_tab.prev.ws == focus_tab.curr.ws then
+			window:perform_action(wezterm.action.ActivateLastTab, pane)
+		else
+			window:perform_action(wezterm.action.SwitchToWorkspace({ name = focus_tab.prev.ws }), pane)
+		end
+		return
+	end
+
+	window:perform_action(wezterm.action.ActivateLastTab, pane)
+end)
+
 wezterm.on("toggle-transparency", function(window, pane)
 	transparent = not transparent
 	if transparent then

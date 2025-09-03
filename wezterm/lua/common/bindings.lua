@@ -1,6 +1,7 @@
 local wezterm = require("wezterm")
 
 return {
+	leader = { key = "b", mods = "ALT", timeout_milliseconds = 1000 },
 	bypass_mouse_reporting_modifiers = "CMD",
 	mouse_bindings = {
 		{
@@ -14,6 +15,60 @@ return {
 			key = "u",
 			mods = "ALT",
 			action = wezterm.action.EmitEvent("toggle-transparency"),
+		},
+		{
+			key = "Tab",
+			mods = "ALT",
+			action = wezterm.action.EmitEvent("smart-jump"),
+		},
+		{ key = "n", mods = "ALT", action = wezterm.action.SwitchWorkspaceRelative(1) },
+		{ key = "p", mods = "ALT", action = wezterm.action.SwitchWorkspaceRelative(-1) },
+		{
+			key = "k",
+			mods = "ALT",
+			action = wezterm.action.ActivateTabRelative(-1),
+		},
+		{
+			key = "j",
+			mods = "ALT",
+			action = wezterm.action.ActivateTabRelative(1),
+		},
+		{
+			key = "c",
+			mods = "LEADER",
+			action = wezterm.action.SpawnCommandInNewTab({ cwd = "~", domain = "DefaultDomain" }),
+		},
+		{
+			mods = "LEADER",
+			key = "w",
+			action = wezterm.action_callback(function(win, pane)
+				local workspaces = {}
+				for i, name in ipairs(wezterm.mux.get_workspace_names()) do
+					table.insert(workspaces, {
+						id = name,
+						label = string.format("%d. %s", i, name),
+					})
+				end
+
+				local current = wezterm.mux.get_active_workspace()
+
+				win:perform_action(
+					wezterm.action.InputSelector({
+						action = wezterm.action_callback(function(_, _, id, label)
+							if not id and not label then
+								wezterm.log_info("Workspace selection canceled")
+							else
+								win:perform_action(wezterm.action.SwitchToWorkspace({ name = id }), pane)
+							end
+						end),
+						title = "Select workspace",
+						choices = workspaces,
+						fuzzy = true,
+						fuzzy_description = string.format("Select workspace: %s -> ", current),
+					}),
+					pane
+				)
+			end),
 		},
 	},
 }
