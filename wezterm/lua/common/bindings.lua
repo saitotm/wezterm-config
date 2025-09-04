@@ -34,18 +34,6 @@ return {
 			action = wezterm.action.ActivateTabRelative(1),
 		},
 		{
-			key = "r",
-			mods = "ALT",
-			action = wezterm.action.PromptInputLine({
-				description = "Enter new tab title",
-				action = wezterm.action_callback(function(window, pane, line)
-					if line then
-						window:active_tab():set_title(line)
-					end
-				end),
-			}),
-		},
-		{
 			key = "[",
 			mods = "LEADER",
 			action = wezterm.action.ActivateCopyMode,
@@ -54,6 +42,18 @@ return {
 			key = "c",
 			mods = "LEADER",
 			action = wezterm.action.SpawnCommandInNewTab({ cwd = wezterm.home_dir, domain = "DefaultDomain" }),
+		},
+		{
+			key = "r",
+			mods = "LEADER",
+			action = wezterm.action.PromptInputLine({
+				description = "Enter new tab title",
+				action = wezterm.action_callback(function(window, pane, line)
+					if line then
+						window:active_tab():set_title(line)
+					end
+				end),
+			}),
 		},
 		{
 			key = "w",
