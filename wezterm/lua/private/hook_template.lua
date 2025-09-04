@@ -44,7 +44,7 @@ wezterm.on("gui-startup", function(cmd)
 	local mux = wezterm.mux
 	local home = wezterm.home_dir
 
-	local cfg_win, cfg_pane, cfg_tab = mux.spawn_window({
+	local cfg_tab, cfg_pane, cfg_win = mux.spawn_window({
 		workspace = "config",
 		cwd = home .. obsidian_path,
 	})

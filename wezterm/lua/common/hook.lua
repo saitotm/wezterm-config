@@ -96,8 +96,12 @@ end)
 wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
 	local SOLID_RIGHT_ARROW = wezterm.nerdfonts.pl_left_hard_divider
 
-	local proc = tab.active_pane.foreground_process_name
-	local title = proc:match("([^/\\]+)$") or proc
+	local title = tab.tab_title
+	if not (title and #title > 0) then
+		local proc = tab.active_pane.foreground_process_name
+		title = proc:match("([^/\\]+)$") or proc
+	end
+
 	local index = tab.tab_index + 1
 
 	local title_length = params.tab_width - 7
