@@ -41,7 +41,7 @@ return {
 		{
 			key = "c",
 			mods = "LEADER",
-			action = wezterm.action.SpawnCommandInNewTab({ cwd = "~", domain = "DefaultDomain" }),
+			action = wezterm.action.SpawnCommandInNewTab({ cwd = wezterm.home_dir, domain = "DefaultDomain" }),
 		},
 		{
 			key = "w",
