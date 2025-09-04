@@ -58,6 +58,23 @@ return {
 		{
 			key = "w",
 			mods = "LEADER",
+			action = wezterm.action.PromptInputLine({
+				description = "Enter new workspace name",
+				action = wezterm.action_callback(function(window, pane, line)
+					if line and #line > 0 then
+						window:perform_action(
+							wezterm.action.SwitchToWorkspace({
+								name = line,
+							}),
+							pane
+						)
+					end
+				end),
+			}),
+		},
+		{
+			key = "s",
+			mods = "LEADER",
 			action = wezterm.action_callback(function(win, pane)
 				local workspaces = {}
 				for i, name in ipairs(wezterm.mux.get_workspace_names()) do
