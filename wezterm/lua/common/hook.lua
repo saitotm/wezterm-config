@@ -6,6 +6,7 @@ local focus_tab = {
 	curr = nil, -- { ws = "dev", tab = 1 }
 	prev = nil,
 }
+local skip_focus_update = false
 
 local function in_copy(window)
 	local key_table = window:active_key_table()
@@ -20,6 +21,10 @@ local function update_focus_tab(window)
 
 	if not focus_tab.curr then
 		focus_tab.curr = { ws = ws, tab = tid }
+		return
+	end
+
+	if skip_focus_update then
 		return
 	end
 
@@ -78,6 +83,14 @@ wezterm.on("toggle-transparency", function(window, pane)
 			text_background_opacity = params.opacity_off.text_bg,
 		})
 	end
+end)
+
+wezterm.on("preserve-focus-tab", function(window, pane)
+	skip_focus_update = true
+end)
+
+wezterm.on("reset-focus-update", function(window, pane)
+	skip_focus_update = false
 end)
 
 wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)

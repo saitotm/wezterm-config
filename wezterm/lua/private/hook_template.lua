@@ -1,5 +1,43 @@
 local wezterm = require("wezterm")
 
+local function get_active_window()
+	for _, w in ipairs(wezterm.gui.gui_windows()) do
+		if w:is_focused() then
+			return w
+		end
+	end
+	return nil
+end
+
+wezterm.on("jump-obsidian", function(window, pane)
+	window:perform_action(wezterm.action.EmitEvent("preserve-focus-tab"), pane)
+	window:perform_action(wezterm.action.SwitchToWorkspace({ name = "config" }), pane)
+
+	wezterm.time.call_after(0.01, function()
+		local active = get_active_window()
+
+		if not active then
+			for _, w in ipairs(wezterm.gui.gui_windows()) do
+				if w:active_workspace() == "config" then
+					active = w
+					break
+				end
+			end
+		end
+		if not active or active:active_workspace() ~= "config" then
+			return
+		end
+
+		active:perform_action(wezterm.action.ActivateTab(0), active:active_pane())
+
+		wezterm.time.call_after(0.01, function()
+			if active then
+				active:perform_action(wezterm.action.EmitEvent("reset-focus-update"), active:active_pane())
+			end
+		end)
+	end)
+end)
+
 wezterm.on("gui-startup", function(cmd)
 	local obsidian_path = "/Library/Mobile Documents/iCloud~md~obsidian/Documents/Main/"
 
